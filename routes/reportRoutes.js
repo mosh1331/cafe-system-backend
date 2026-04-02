@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const { getDailyReport } = require("../controllers/reportController");
+
+const { protect } = require("../middleware/authMiddleware");
+const { authorizeRoles } = require("../middleware/roleMiddleware");
+
+router.get("/daily", protect, authorizeRoles("admin"), getDailyReport);
+
+module.exports = router;
